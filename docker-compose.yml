@@ -1,0 +1,13 @@
+services:
+  vless-bridge:
+    build: .
+    image: vless-bridge:local
+    container_name: vless-bridge
+    restart: unless-stopped
+    ports:
+      - "15180:15180"   # SOCKS5
+      - "15080:15080"   # HTTP-прокси
+    volumes:
+      - ./config.json:/etc/xray/config.json:ro
+    environment:
+      - TZ=Europe/Moscow
